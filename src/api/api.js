@@ -64,6 +64,19 @@ export const deleteBoard = async (id) => {
     return true;
 };
 
+// 게시글 수정
+export const updateBoard = (id, board) => {
+    return apiRequest(`/api/board/${id}`,
+        {
+            method:"PUT",
+            body: JSON.stringify({
+                title : board.title,
+                content : board.content
+            })
+        }
+    )
+};
+
 // 회원가입
 export const signup = (user) => {
     return apiRequest("/api/auth/signup", {
